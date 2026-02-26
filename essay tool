@@ -1,0 +1,230 @@
+Traceback (most recent call last):
+  File "<python-input-0>", line 1, in <module>
+    flask
+NameError: name 'flask' is not defined
+>>> transformers
+Traceback (most recent call last):
+  File "<python-input-1>", line 1, in <module>
+    transformers
+NameError: name 'transformers' is not defined
+>>> torch
+Traceback (most recent call last):
+  File "<python-input-2>", line 1, in <module>
+    torch
+NameError: name 'torch' is not defined
+>>> sentencepiece
+Traceback (most recent call last):
+  File "<python-input-3>", line 1, in <module>
+    sentencepiece
+NameError: name 'sentencepiece' is not defined
+>>> from flask import Flask, render_template_string, request
+Traceback (most recent call last):
+  File "<python-input-4>", line 1, in <module>
+    from flask import Flask, render_template_string, request
+ModuleNotFoundError: No module named 'flask'
+>>> from transformers import pipeline
+Traceback (most recent call last):
+  File "<python-input-5>", line 1, in <module>
+    from transformers import pipeline
+ModuleNotFoundError: No module named 'transformers'
+>>>
+>>> app = Flask(__name__)
+Traceback (most recent call last):
+  File "<python-input-7>", line 1, in <module>
+    app = Flask(__name__)
+          ^^^^^
+NameError: name 'Flask' is not defined
+>>>
+>>> # Load a free local model (first run will download it)
+>>> model_name = "google/flan-t5-small"
+>>> nlp = pipeline("text2text-generation", model=model_name)
+Traceback (most recent call last):
+  File "<python-input-11>", line 1, in <module>
+    nlp = pipeline("text2text-generation", model=model_name)
+          ^^^^^^^^
+... <!DOCTYPE html>peline' is not defined
+... <html>
+... <head>AGE = """
+... <html>
+... <head>  <style>
+...     <title>Essay Feedback Tool</title>ial, sans-serif; max-width: 800px; margin: 40px auto; }
+...         <style>
+...                 body { font-family: Arial, sans-serif; max-width: 800px; margin: 40px auto; }
+...                         textarea { width: 100%; height: 250px; }
+...                                 .btn { padding: 10px 20px; margin-top: 10px; }ding: 15px; white-space: pre-wrap; }
+...                                         .section { margin-top: 30px; }
+...                                                 pre { background: #f4f4f4; padding: 15px; white-space: pre-wrap; }
+...                                                         </style>
+...                                                         </head>
+...                                                         <body>
+...                                                             <h1>Essay Feedback Tool</h1>y">Paste your essay:</label\
+...                                                                 <form method="POST">
+...                                                                         <label for="essay">Paste your essay:</label\><br>
+...                                                                         <label for="essay">Paste your essay:</label\...                                                                                 <textarea name="essay" id="essay" r\                <textarea name="essay" id="essay" r\><br>
+...                                                                                         <button class="btn" type="s\...                                                                                 <textarea name="essay" id="essay" r\ed>{{ essay or "" }}</textarea><br>
+...                                                            ...                                                                                         <button class="btn" type="s\if feedback %}                                      equired>{{ essay or "" }}</textarea><br>
+...         <div class="section">                              ...                                                                                         <button class="btn" type="s\Feedback</button>
+...                                                                                             </form>
+ubmit">Get Feedback</button>
+...                                                                                             </form>
+...
+...     {% if feedback %}
+...         <div class="section">   </body>
+...                 <h2>Feedback</h2>/html>
+...                                 """
+>>>
+>>> PROMPT_TEMPLATE = """
+... You are an academic writing assistant. Analyze the following essay and provide:
+...
+...     1. Strengths (3-5 bullet points)
+...     2. Weaknesses (3-5 bullet points)
+...     3. Suggestions for improvement (3-5 bullet points)
+...
+... Essay:
+...     \"\"\"{essay}\"\"\"
+...     """
+>>>
+>>> @app.route("/", methods=["GET", "POST"])
+... def index():
+...         feedback = None
+...             essay = ""
+...
+  File "<python-input-17>", line 4
+    essay = ""
+IndentationError: unexpected indent
+>>>     if request.method == "POST":
+  File "<python-input-18>", line 1
+    if request.method == "POST":
+IndentationError: unexpected indent
+>>>         essay = request.form.get("essay", "").strip()
+  File "<python-input-19>", line 1
+    essay = request.form.get("essay", "").strip()
+IndentationError: unexpected indent
+>>>         if essay:
+  File "<python-input-20>", line 1
+    if essay:
+IndentationError: unexpected indent
+>>>             prompt = PROMPT_TEMPLATE.format(essay=essay)
+  File "<python-input-21>", line 1
+    prompt = PROMPT_TEMPLATE.format(essay=essay)
+IndentationError: unexpected indent
+>>>             result = nlp(prompt, max_length=512, do_sample=False)[0]["generated_text"]
+  File "<python-input-22>", line 1
+    result = nlp(prompt, max_length=512, do_sample=False)[0]["generated_text"]
+IndentationError: unexpected indent
+>>>             feedback = result
+  File "<python-input-23>", line 1
+    feedback = result
+IndentationError: unexpected indent
+>>>
+>>>     return render_template_string(HTML_PAGE, feedback=feedback, essay=essay)
+  File "<python-input-25>", line 1
+    return render_template_string(HTML_PAGE, feedback=feedback, essay=essay)
+IndentationError: unexpected indent
+>>>
+>>> if __name__ == "__main__":
+...             app.run(debug=True)from flask import Flask, render_template_string, request
+...             from transformers import pipeline
+...
+  File "<python-input-27>", line 2
+    app.run(debug=True)from flask import Flask, render_template_string, request
+                       ^^^^
+SyntaxError: invalid syntax
+>>> app = Flask(__name__)
+Traceback (most recent call last):
+  File "<python-input-28>", line 1, in <module>
+    app = Flask(__name__)
+          ^^^^^
+NameError: name 'Flask' is not defined
+>>>
+>>> # Load a free local model (first run will download it)
+>>> model_name = "google/flan-t5-small"
+>>> nlp = pipeline("text2text-generation", model=model_name)
+Traceback (most recent call last):
+  File "<python-input-32>", line 1, in <module>
+    nlp = pipeline("text2text-generation", model=model_name)
+          ^^^^^^^^
+NameError: name 'pipeline' is not defined
+>>>
+>>> HTML_PAGE = """
+... <!DOCTYPE html>
+... <html>
+... <head>
+...     <title>Essay Feedback Tool</title>
+...         <style>
+...                 body { font-family: Arial, sans-serif; max-width: 800px; margin: 40px auto; }
+...                         textarea { width: 100%; height: 250px; }
+...                                 .btn { padding: 10px 20px; margin-top: 10px; }
+...                                         .section { margin-top: 30px; }
+...                                                 pre { background: #f4f4f4; padding: 15px; white-space: pre-wrap; }
+...                                                         </style>
+...                                                         </head>
+...                                                         <body>
+...                                                             <h1>Essay Feedback Tool</h1>
+...                                                                 <form method="POST">
+...                                                                         <label for="essay">Paste your essay:</label><br>
+...                                                                                 <textarea name="essay" id="essay" required>{{ essay or "" }}</textarea><br>
+...                                                                                         <button class="btn" type="submit">Get Feedback</button>
+...                                                                                             </form>
+...
+...     {% if feedback %}
+...         <div class="section">
+...                 <h2>Feedback</h2>
+...                         <pre>{{ feedback }}</pre>
+...                             </div>
+...                                 {% endif %}
+...                                 </body>
+...                                 </html>
+...                                 """
+>>>
+>>> PROMPT_TEMPLATE = """
+... You are an academic writing assistant. Analyze the following essay and provide:
+...
+...     1. Strengths (3-5 bullet points)
+...     2. Weaknesses (3-5 bullet points)
+...     3. Suggestions for improvement (3-5 bullet points)
+...
+... Essay:
+...     \"\"\"{essay}\"\"\"
+...     """
+>>>
+>>> @app.route("/", methods=["GET", "POST"])
+... def index():
+...         feedback = None
+...             essay = ""
+...
+  File "<python-input-38>", line 4
+    essay = ""
+IndentationError: unexpected indent
+>>>     if request.method == "POST":
+  File "<python-input-39>", line 1
+    if request.method == "POST":
+IndentationError: unexpected indent
+>>>         essay = request.form.get("essay", "").strip()
+  File "<python-input-40>", line 1
+    essay = request.form.get("essay", "").strip()
+IndentationError: unexpected indent
+>>>         if essay:
+  File "<python-input-41>", line 1
+    if essay:
+IndentationError: unexpected indent
+>>>             prompt = PROMPT_TEMPLATE.format(essay=essay)
+  File "<python-input-42>", line 1
+    prompt = PROMPT_TEMPLATE.format(essay=essay)
+IndentationError: unexpected indent
+>>>             result = nlp(prompt, max_length=512, do_sample=False)[0]["generated_text"]
+  File "<python-input-43>", line 1
+    result = nlp(prompt, max_length=512, do_sample=False)[0]["generated_text"]
+IndentationError: unexpected indent
+>>>             feedback = result
+  File "<python-input-44>", line 1
+    feedback = result
+IndentationError: unexpected indent
+>>>
+>>>     return render_template_string(HTML_PAGE, feedback=feedback, essay=essay)
+  File "<python-input-46>", line 1
+    return render_template_string(HTML_PAGE, feedback=feedback, essay=essay)
+IndentationError: unexpected indent
+>>>
+>>> if __name__ == "__main__":
+...             app.run(debug=True)
